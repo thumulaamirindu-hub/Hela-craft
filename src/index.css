@@ -1,0 +1,166 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 43 37% 96%;
+    --foreground: 140 7% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 140 7% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 140 7% 11%;
+    --primary: 14 39% 42%;
+    --primary-foreground: 43 37% 97%;
+    --secondary: 41 32% 92%;
+    --secondary-foreground: 140 7% 11%;
+    --muted: 41 32% 92%;
+    --muted-foreground: 40 8% 38%;
+    --accent: 139 11% 33%;
+    --accent-foreground: 43 37% 97%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 41 22% 83%;
+    --input: 41 22% 83%;
+    --ring: 14 39% 42%;
+    --chart-1: 14 39% 42%;
+    --chart-2: 139 11% 33%;
+    --chart-3: 36 45% 55%;
+    --chart-4: 197 22% 38%;
+    --chart-5: 40 8% 51%;
+    --radius: 0.25rem;
+    --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    --font-body: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    --sidebar-background: 43 37% 96%;
+    --sidebar-foreground: 140 7% 11%;
+    --sidebar-primary: 14 39% 42%;
+    --sidebar-primary-foreground: 43 37% 97%;
+    --sidebar-accent: 41 32% 92%;
+    --sidebar-accent-foreground: 140 7% 11%;
+    --sidebar-border: 41 22% 83%;
+    --sidebar-ring: 14 39% 42%;
+  }
+
+  .dark {
+    --background: 150 6% 6%;
+    --foreground: 41 15% 91%;
+    --card: 150 8% 9%;
+    --card-foreground: 41 15% 91%;
+    --popover: 150 8% 9%;
+    --popover-foreground: 41 15% 91%;
+    --primary: 16 45% 52%;
+    --primary-foreground: 43 37% 97%;
+    --secondary: 150 7% 13%;
+    --secondary-foreground: 41 15% 91%;
+    --muted: 150 7% 13%;
+    --muted-foreground: 90 5% 63%;
+    --accent: 139 12% 24%;
+    --accent-foreground: 41 15% 91%;
+    --destructive: 0 55% 45%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 150 7% 17%;
+    --input: 150 7% 17%;
+    --ring: 16 45% 52%;
+    --chart-1: 16 45% 52%;
+    --chart-2: 139 20% 45%;
+    --chart-3: 36 50% 58%;
+    --chart-4: 197 25% 48%;
+    --chart-5: 40 8% 60%;
+    --sidebar-background: 150 8% 9%;
+    --sidebar-foreground: 41 15% 91%;
+    --sidebar-primary: 16 45% 52%;
+    --sidebar-primary-foreground: 43 37% 97%;
+    --sidebar-accent: 150 7% 13%;
+    --sidebar-accent-foreground: 41 15% 91%;
+    --sidebar-border: 150 7% 17%;
+    --sidebar-ring: 16 45% 52%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-size: 16px;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.18);
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full;
+    max-width: 1360px;
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-page {
+      padding-left: 2.5rem;
+      padding-right: 2.5rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .container-page {
+      padding-left: 3.5rem;
+      padding-right: 3.5rem;
+    }
+  }
+
+  .label-mono {
+    @apply font-mono uppercase text-muted-foreground;
+    font-size: 10px;
+    letter-spacing: 0.24em;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-primary px-7 py-4 font-medium uppercase text-primary-foreground transition-colors hover:bg-foreground disabled:cursor-not-allowed disabled:opacity-50;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 border border-foreground/25 px-7 py-4 font-medium uppercase text-foreground transition-colors hover:border-foreground hover:bg-foreground hover:text-background disabled:cursor-not-allowed disabled:opacity-50;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+  }
+
+  .btn-quiet {
+    @apply inline-flex items-center gap-2 font-medium uppercase text-primary transition-colors hover:text-foreground;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+  }
+
+  .field-label {
+    @apply font-mono uppercase text-muted-foreground;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+  }
+
+  .field-input {
+    @apply w-full border border-border bg-card px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/60 focus:border-primary focus:outline-none;
+  }
+
+  .hairline {
+    @apply border-t border-border;
+  }
+
+  .link-underline {
+    @apply border-b border-transparent transition-colors hover:border-current;
+  }
+}
